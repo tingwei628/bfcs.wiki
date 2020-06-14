@@ -27,7 +27,7 @@ public class MainClass {
 }
 
 public class BFC {
-  public string[] _args { get; }
+  public string[] _args { get; set;}
   public BFC(string[] args) {
     this._args = args;
   }
@@ -55,8 +55,8 @@ public enum Token_Enum {
   MoveRight, /*>*/
 }
 public class Token {
-  public char Literal { get; }
-  public Token_Enum TokenType { get; }
+  public char Literal { get; set;}
+  public Token_Enum TokenType { get; set;}
   public int _pos;
   public bool IsLoopScan { get; set; }
   public Token(char literal, Token_Enum token_Enum, int pos) {
@@ -101,7 +101,7 @@ public class ASTNode {
   public ASTNode LeftNode { get; set; }
   public ASTNode MiddleNode { get; set; }
   public ASTNode RightNode { get; set; }
-  public char Value { get; }
+  public char Value { get; set;}
   public ASTNode() {
   }
   public ASTNode(Token token) {
@@ -182,7 +182,7 @@ public class Parser {
   }
 }
 public class ASTVisitor {
-  public ASTNode _ast { get; }
+  public ASTNode _ast { get; set;}
   public StringBuilder _ast_str {get; set ;}
   public ASTVisitor(ASTNode ast) {
     _ast = ast;
@@ -201,7 +201,7 @@ public class ASTVisitor {
 }
 //public class SemanticAnalyzer {}
 public class CodeGenerator {
-  public ASTNode _ast { get; }
+  public ASTNode _ast { get; set;}
   public CodeGenerator(ASTNode ast) {
     _ast = ast;
   }
@@ -209,7 +209,6 @@ public class CodeGenerator {
     return null;
   }
 }
-
 
 
 ```
